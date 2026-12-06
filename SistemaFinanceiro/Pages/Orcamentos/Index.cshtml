@@ -1,0 +1,104 @@
+﻿@page
+@model SistemaFinanceiro.Pages.Orcamentos.IndexModel
+
+<h1>Orçamentos</h1>
+
+<h3>Novo orçamento</h3>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Descrição</label>
+        <input asp-for="Orcamento.Descricao"
+               class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Valor previsto</label>
+        <input asp-for="Orcamento.ValorPrevisto"
+               type="number" step="0.01"
+               class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Data de início</label>
+        <input asp-for="Orcamento.DataInicio"
+               type="date" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Data de término</label>
+        <input asp-for="Orcamento.DataFim"
+               type="date" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Categoria</label>
+        <select asp-for="Orcamento.IdCategoria"
+                class="form-select" required>
+            <option value="">Selecione uma categoria</option>
+            @foreach (var categoria in Model.Categorias)
+            {
+                <option value="@categoria.IdCategoria">
+                    @categoria.Nome
+                </option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Cadastrar orçamento
+    </button>
+</form>
+
+<hr />
+
+<h3>Orçamentos cadastrados</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Descrição</th>
+            <th>Previsto</th>
+            <th>Utilizado</th>
+            <th>Disponível</th>
+            <th>Início</th>
+            <th>Término</th>
+            <th>Categoria</th>
+            <th>Ação</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var orcamento in Model.Orcamentos)
+        {
+            var categoria = Model.Categorias.FirstOrDefault(
+                c => c.IdCategoria == orcamento.IdCategoria);
+
+            <tr>
+                <td>@orcamento.Descricao</td>
+                <td>@orcamento.ValorPrevisto.ToString("C")</td>
+                <td>
+                    @Model.ValoresUtilizados[orcamento.IdOrcamento].ToString("C")
+                </td>
+                <td>
+                    @Model.ValoresDisponiveis[orcamento.IdOrcamento].ToString("C")
+                </td>
+                <td>@orcamento.DataInicio.ToString("dd/MM/yyyy")</td>
+                <td>@orcamento.DataFim.ToString("dd/MM/yyyy")</td>
+                <td>@(categoria?.Nome ?? "Não encontrada")</td>
+                <td>
+                    <form method="post"
+                          asp-page-handler="Excluir"
+                          asp-route-id="@orcamento.IdOrcamento">
+                        <button type="submit"
+                                class="btn btn-danger btn-sm">
+                            Excluir
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

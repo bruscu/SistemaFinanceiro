@@ -1,0 +1,84 @@
+﻿@page
+@model SistemaFinanceiro.Pages.Aprovacoes.IndexModel
+
+<h1>Aprovação de Despesas</h1>
+
+<p>Gerencie as despesas que precisam de aprovação.</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Despesa</th>
+            <th>Valor</th>
+            <th>Decisão</th>
+            <th>Justificativa</th>
+            <th>Data</th>
+            <th>Ação</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var aprovacao in Model.Aprovacoes)
+        {
+            if (Model.Movimentacoes.TryGetValue(
+                aprovacao.IdMovimentacao, out var movimentacao))
+            {
+                <tr>
+                    <td>@movimentacao.Descricao</td>
+                    <td>@movimentacao.Valor.ToString("C")</td>
+                    <td>
+                        @if (aprovacao.Decisao == "Aprovada")
+                        {
+                            <span class="text-success">Aprovada</span>
+                        }
+                        else if (aprovacao.Decisao == "Rejeitada")
+                        {
+                            <span class="text-danger">Rejeitada</span>
+                        }
+                        else
+                        {
+                            <span class="text-warning">Pendente</span>
+                        }
+                    </td>
+
+                    <td>@aprovacao.Justificativa</td>
+
+                    <td>
+                        @(aprovacao.DataAprovacao?.ToString("dd/MM/yyyy")
+                            ?? "-")
+                    </td>
+
+                    <td>
+                        @if (aprovacao.EstaPendente())
+                        {
+                            <form method="post"
+                                  asp-page-handler="Aprovar"
+                                  asp-route-id="@aprovacao.IdAprovacao"
+                                  class="mb-2">
+                                <button type="submit"
+                                        class="btn btn-success btn-sm">
+                                    Aprovar
+                                </button>
+                            </form>
+
+                            <form method="post"
+                                  asp-page-handler="Rejeitar"
+                                  asp-route-id="@aprovacao.IdAprovacao">
+                                <input type="text"
+                                       name="Justificativa"
+                                       class="form-control mb-2"
+                                       placeholder="Justificativa"
+                                       required />
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Rejeitar
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

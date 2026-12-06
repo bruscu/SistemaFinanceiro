@@ -1,0 +1,75 @@
+﻿@page
+@model SistemaFinanceiro.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Sistema Financeiro";
+}
+
+<h1>Sistema Financeiro</h1>
+
+<p>Resumo geral das suas movimentações financeiras.</p>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-3">
+        <div class="card border-primary">
+            <div class="card-body">
+                <h5 class="card-title">Saldo atual</h5>
+                <h3 class="text-primary">
+                    @Model.SaldoAtual.ToString("C")
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card border-success">
+            <div class="card-body">
+                <h5 class="card-title">Total de receitas</h5>
+                <h3 class="text-success">
+                    @Model.TotalReceitas.ToString("C")
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card border-danger">
+            <div class="card-body">
+                <h5 class="card-title">Total de despesas</h5>
+                <h3 class="text-danger">
+                    @Model.TotalDespesas.ToString("C")
+                </h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<h4 class="mb-3">Acessar funcionalidades</h4>
+
+<div class="d-flex flex-wrap gap-2">
+    <a asp-page="/Categorias/Index" class="btn btn-primary">
+        Categorias
+    </a>
+
+    <a asp-page="/Movimentacoes/Index" class="btn btn-success">
+        Movimentações
+    </a>
+
+    <a asp-page="/Orcamentos/Index" class="btn btn-info">
+        Orçamentos
+    </a>
+
+    <a asp-page="/LimitesDespesas/Index" class="btn btn-warning">
+        Limites de despesas
+    </a>
+
+    <a asp-page="/Aprovacoes/Index" class="btn btn-secondary">
+        Aprovações
+    </a>
+
+    <a asp-page="/Relatorios/Index" class="btn btn-dark">
+        Relatórios
+    </a>
+</div>

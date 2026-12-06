@@ -1,0 +1,156 @@
+﻿@page
+@model SistemaFinanceiro.Pages.Movimentacoes.IndexModel
+
+<h1>Movimentações Financeiras</h1>
+
+<h3>Nova movimentação</h3>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Tipo</label>
+        <select asp-for="Movimentacao.Tipo" class="form-select" required>
+            <option value="">Selecione</option>
+            <option value="Receita">Receita</option>
+            <option value="Despesa">Despesa</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Descrição</label>
+        <input asp-for="Movimentacao.Descricao"
+               class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Movimentacao.IdTipoPagamento" class="form-label">
+            Tipo de pagamento
+        </label>
+
+        <select asp-for="Movimentacao.IdTipoPagamento" class="form-select">
+            <option value="">Selecione uma opção</option>
+
+            @foreach (var tipo in Model.TiposPagamento)
+            {
+                <option value="@tipo.IdTipoPagamento">
+                    @tipo.Nome
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Valor</label>
+        <input asp-for="Movimentacao.Valor"
+               type="number" step="0.01"
+               class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Data de vencimento</label>
+        <input asp-for="Movimentacao.DataVencimento"
+               type="date" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Categoria</label>
+        <select asp-for="Movimentacao.IdCategoria"
+                class="form-select" required>
+            <option value="">Selecione uma categoria</option>
+            @foreach (var categoria in Model.Categorias)
+            {
+                <option value="@categoria.IdCategoria">
+                    @categoria.Nome (@categoria.Tipo)
+                </option>
+            }
+        </select>
+    </div>
+    
+    <div class="mb-3">
+        <div class="form-check">
+            <input asp-for="Movimentacao.RequerAprovacao"
+                   class="form-check-input" />
+            <label asp-for="Movimentacao.RequerAprovacao"
+                   class="form-check-label">
+                Esta despesa exige aprovação?
+            </label>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Cadastrar movimentação
+    </button>
+</form>
+
+<hr />
+
+<h3>Movimentações cadastradas</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Descrição</th>
+            <th>Tipo</th>
+            <th>Valor</th>
+            <th>Vencimento</th>
+            <th>Categoria</th>
+            <th>Situação</th>
+            <th>Ação</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var movimentacao in Model.Movimentacoes)
+        {
+            var categoria = Model.Categorias.FirstOrDefault(
+                c => c.IdCategoria == movimentacao.IdCategoria);
+
+            <tr>
+                <td>@movimentacao.Descricao</td>
+                <td>@movimentacao.Tipo</td>
+                <td>@movimentacao.Valor.ToString("C")</td>
+                <td>@movimentacao.DataVencimento.ToString("dd/MM/yyyy")</td>
+                <td>@(categoria?.Nome ?? "Não encontrada")</td>
+
+                <td>
+                    @if (movimentacao.IdStatus == 2)
+                    {
+                        <span class="text-success">Pago</span>
+                    }
+                    else if (movimentacao.IdStatus == 3)
+                    {
+                        <span class="text-danger">Atrasado</span>
+                    }
+                    else
+                    {
+                        <span class="text-warning">Pendente</span>
+                    }
+                </td>
+
+                <td>
+                    @if (!movimentacao.DataPagamento.HasValue)
+                    {
+                        <form method="post"
+                              asp-page-handler="Pagar"
+                              asp-route-id="@movimentacao.IdMovimentacao"
+                              class="d-inline">
+                            <button type="submit"
+                                    class="btn btn-success btn-sm">
+                                Marcar como paga
+                            </button>
+                        </form>
+                    }
+
+                    <form method="post"
+                          asp-page-handler="Excluir"
+                          asp-route-id="@movimentacao.IdMovimentacao"
+                          class="d-inline">
+                        <button type="submit"
+                                class="btn btn-danger btn-sm">
+                            Excluir
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

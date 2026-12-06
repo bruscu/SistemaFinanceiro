@@ -1,0 +1,89 @@
+﻿@page
+@model SistemaFinanceiro.Pages.Relatorios.IndexModel
+
+@{
+    ViewData["Title"] = "Relatórios";
+}
+
+<h1>Relatórios Financeiros</h1>
+
+<hr />
+
+<h4>Selecionar período</h4>
+
+<form method="post">
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label asp-for="DataInicio" class="form-label">
+                Data inicial
+            </label>
+            <input asp-for="DataInicio"
+                   type="date"
+                   class="form-control" />
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label asp-for="DataFim" class="form-label">
+                Data final
+            </label>
+            <input asp-for="DataFim"
+                   type="date"
+                   class="form-control" />
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Gerar relatório
+    </button>
+</form>
+
+<div asp-validation-summary="All" class="text-danger mt-2"></div>
+
+@if (Model.RelatorioGerado)
+{
+    <hr />
+
+    <h4>Resultado do relatório</h4>
+
+    <p>
+        Período:
+        @Model.DataInicio.ToString("dd/MM/yyyy")
+        até
+        @Model.DataFim.ToString("dd/MM/yyyy")
+    </p>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card border-success">
+                <div class="card-body">
+                    <h5 class="card-title">Total de receitas</h5>
+                    <h4 class="text-success">
+                        @Model.TotalReceitas.ToString("C")
+                    </h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-danger">
+                <div class="card-body">
+                    <h5 class="card-title">Total de despesas</h5>
+                    <h4 class="text-danger">
+                        @Model.TotalDespesas.ToString("C")
+                    </h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Saldo do período</h5>
+                    <h4>
+                        @Model.Saldo.ToString("C")
+                    </h4>
+                </div>
+            </div>
+        </div>
+    </div>
+}

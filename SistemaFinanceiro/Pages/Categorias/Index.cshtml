@@ -1,0 +1,62 @@
+﻿@page
+@model SistemaFinanceiro.Pages.Categorias.IndexModel
+
+<h1>Categorias</h1>
+
+<h3>Cadastrar categoria</h3>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Categoria.Nome" class="form-label">Nome</label>
+        <input asp-for="Categoria.Nome" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Categoria.Descricao" class="form-label">Descrição</label>
+        <input asp-for="Categoria.Descricao" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Categoria.Tipo" class="form-label">Tipo</label>
+        <select asp-for="Categoria.Tipo" class="form-select" required>
+            <option value="">Selecione</option>
+            <option value="Receita">Receita</option>
+            <option value="Despesa">Despesa</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
+</form>
+
+<hr />
+
+<h3>Categorias cadastradas</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Tipo</th>
+            <th>Ação</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var categoria in Model.Categorias)
+        {
+            <tr>
+                <td>@categoria.Nome</td>
+                <td>@categoria.Descricao</td>
+                <td>@categoria.Tipo</td>
+                <td>
+                    <form method="post" asp-page-handler="Excluir"
+                          asp-route-id="@categoria.IdCategoria">
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            Excluir
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
